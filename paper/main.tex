@@ -53,15 +53,27 @@ The declaration \id{congruent\_of\_mod\_eight\_of\_weakBSD} in namespace \id{Con
 
 \newpage
 \section{Historical context}
-Tenth-century Arabic tables include $5$ and $6$ among congruent numbers. Fibonacci's \emph{Book of Squares} (1225) studies the related problem of three squares in arithmetic progression. Fermat later used descent to exclude square area \cite{Conrad,Fibonacci}. The connection is elementary. For a triangle in \eqref{eq:area},
+
+\subsection{Tenth-century tables and squares in arithmetic progression}
+Tenth-century Arabic tables record small congruent numbers including $5$ and $6$ \cite{Conrad}, and nineteenth-century scholarship by Woepcke \cite{Woepcke} drew attention to the early Arabic manuscript tradition on rational right triangles. The link to three rational squares in arithmetic progression is elementary: for a rational right triangle $(a,b,c)$ satisfying \eqref{eq:area}, setting $x=c/2$ gives
 \[
 (c/2)^2\pm n=((a\pm b)/2)^2.
 \]
-Conversely, if $u^2,x^2,v^2$ have common difference $n>0$, take nonnegative square roots. The sides $v-u,v+u,2x$ then give the desired triangle. For example, $x=41/12$ and $n=5$ give the sides $3/2,20/3,41/6$.
+Conversely, if $u^2,x^2,v^2$ are rational squares with common difference $n>0$, taking nonnegative square roots $u,x,v\ge 0$ produces positive rational sides $a=v-u$, $b=v+u$, $c=2x$ with $a^2+b^2=c^2$ and $ab/2=n$. For example, $n=6$ arises from $(3,4,5)$ with $x=5/2$, and $n=5$ arises from $x=41/12$ with sides $(3/2,20/3,41/6)$.
 
-The rank prediction of Birch and Swinnerton-Dyer \cite{BSD} connects this geometric question with the order of an analytic function. The sign calculation underlying the three classes is classical \cite{Stephens,Tian}. Tunnell related congruence to counts of representations by ternary quadratic forms, with a converse conditional on BSD \cite{Tunnell}. The present proof follows the sign calculation and does not formalize that counting criterion.
+\subsection{Fibonacci (1225) and Fermat's infinite descent (1640)}
+In his \emph{Liber Quadratorum} (\emph{The Book of Squares}, 1225; English translation by Sigler \cite{Fibonacci}), Leonardo of Pisa (Fibonacci) studied squares in arithmetic progression, gave explicit rational solutions for $n=5$ and $n=7$ (the latter corresponding to the triangle $(35/12,24/5,337/60)$), and asserted that no square can be a congruent number. Pierre de Fermat proved this assertion around 1640 by his method of infinite descent, published posthumously in 1670 in Bachet's edition of Diophantus \cite{Fermat,Conrad}. Ruling out square area ($n=1$) also yields the exponent-$4$ case of Fermat's Last Theorem, showing that $x^4+y^4=z^4$ has no solution in positive integers.
 
-The history of the cases with one odd prime factor involves Heegner, Birch, Stephens and Monsky, as Tian explains in Remark 1.2 of \cite{Tian}. Tian's Theorem 1.1 gives infinitely many squarefree congruent numbers in each of the three classes with any prescribed positive number of \emph{odd} prime divisors. In the class $6$ modulo $8$ one must also count the prime $2$ when counting all distinct prime factors. Theorem~\ref{thm:main} addresses every squarefree member of the three classes under the stated curve-specific hypothesis.
+\subsection{Gauss's biquadratic residues and coordinate height}
+In his two memoirs \emph{Theoria Residuorum Biquadraticorum} (1828 and 1832) \cite{Gauss}, Carl Friedrich Gauss developed the arithmetic of the Gaussian integers $\Z[i]$ to study quartic residues modulo primes $p\equiv1\pmod4$. That arithmetic underlies the split-prime point-count formula on $E_n(\F_p)$ formalized from first principles in Section~4 via quartic characters and Jacobi sums in $\Z[i]$. While classical $2$-descent rules out families of non-congruent numbers (such as primes $p\equiv3\pmod8$), solutions in the congruent classes can have enormous arithmetic height: for instance, $E_{157}(\Q)$ has Mordell--Weil rank $1$ \cite{Cohen}, yet its minimal rational triangle (computed by Zagier) requires dozens of digits in its numerators and denominators.
+
+\subsection{Heegner points, Birch--Swinnerton-Dyer, and Stephens}
+The systematic study of congruent numbers with a single odd prime factor developed across work of Heegner \cite{Heegner}, Birch \cite{Birch}, Stephens \cite{Stephens}, and Monsky \cite{Monsky}, as summarized in Remark~1.2 of Tian \cite{Tian}. Meanwhile, Birch and Swinnerton-Dyer \cite{BSD} formulated the conjecture linking the Mordell--Weil rank of an elliptic curve over $\Q$ to the order of vanishing of its $L$-function at $s=1$, using the curves $E_n$ among their primary examples. The classical root-number sign calculation \cite{Stephens,Tian} yields sign $-1$ for every squarefree $n\equiv5,6,7\pmod8$, predicting odd analytic rank and hence, under weak BSD, positive Mordell--Weil rank. (Mathematically, a parity prediction would already suffice, whereas Theorem~\ref{thm:main} explicitly assumes the curve-specific \id{WeakBSD} predicate in \eqref{eq:bsd}.)
+
+\subsection{Tunnell, Gross--Zagier--Kolyvagin--Rubin, and Tian}
+Tunnell \cite{Tunnell} used weight-$3/2$ modular forms and Waldspurger's theorem to relate congruence of squarefree $n$ to counts of representations by ternary quadratic forms, obtaining an unconditional non-congruence obstruction and a converse conditional on weak BSD. The present formalization follows the root-number route and does not formalize Tunnell's counting criterion.
+
+Unconditionally, Gross--Zagier \cite{GrossZagier} and Kolyvagin \cite{Kolyvagin} (together with Rubin \cite{Rubin} in the complex-multiplication setting) established rank-$\le1$ cases of BSD for modular elliptic curves over $\Q$. Building on Heegner points and inductive Selmer arguments, Tian \cite{Tian} (Theorem~1.1) proved unconditionally that in each class $5,6,7\pmod8$ and for every $k\ge0$, there exist infinitely many squarefree congruent numbers with $k+1$ \emph{odd} prime divisors (in class $6\pmod8$, an additional even prime factor $2$ is forced); related genus-point results appear in Tian--Yuan--Zhang \cite{TYZ}. Higher odd-rank curves (for example, $E_{1254}(\Q)$ has rank $3$ \cite{Watkins}) lie outside rank-$1$ methods. Theorem~\ref{thm:main} treats every squarefree $n\equiv5,6,7\pmod8$ uniformly under the stated curve-specific \id{WeakBSD} hypothesis.
 
 \section{From positive rank to a triangle}
 \begin{proposition}[Algebraic step]\label{prop:triangle}
@@ -205,7 +217,7 @@ The inequality follows from analyticity and vanishing of $F_n$ at $1$. No value 
 The proof does not establish agreement of $F_n$ with the series throughout $\operatorname{Re}s>3/2$. In particular the local construction of $F_n$ by itself does not supply the continuation predicate used in \eqref{eq:bsd}. The two half-planes need only overlap.
 
 \section{Source and verification record}
-The development uses Lean \id{v4.34.1} and Mathlib revision \id{d13f23b7}. Table~\ref{tab:modules} gives the inventory of the reviewed snapshot, counting blank lines and comments. The last row above the total is the root import. The other modules are under \id{CongruentNumbers/}.
+The development uses Lean \id{v4.34.1} and Mathlib revision \id{d13f23b7}, and is publicly archived at \href{https://github.com/jacobalansussman/congruent-numbers-lean}{\id{jacobalansussman/congruent-numbers-lean}}. Table~\ref{tab:modules} gives the inventory of the reviewed snapshot, counting blank lines and comments. The last row above the total is the root import. The other modules are under \id{CongruentNumbers/}.
 
 \begin{table}[htbp]
 \centering
@@ -248,27 +260,63 @@ The author's Colab run compiled these 18 modules with \id{-DautoImplicit=false} 
 
 The author reports a byte-for-byte match for the \id{WeakBSD} definition with the challenge interface in \id{openai/math} at \id{25d68c07} \cite{Interface}. This comparison concerns a definition. The development has not been compiled together with an unconditional proof of that assertion. The formal conclusion here remains Theorem~\ref{thm:main} with all its hypotheses.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Conrad}
 K. Conrad, \emph{The congruent number problem}, Harvard College Mathematics Review \textbf{2} (2008), no. 2, 58--74. \href{https://kconrad.math.uconn.edu/articles/congruentnumber.pdf}{Author's copy}.
+
+\bibitem{Woepcke}
+F. Woepcke, \emph{Recherches sur plusieurs ouvrages de L\'eonard de Pise, d\'ecouverts et publi\'es par M. le prince Balthasar Boncompagni, et sur les rapports qui existent entre ces ouvrages et les travaux math\'ematiques des Arabes}, Rome, 1861.
 
 \bibitem{Fibonacci}
 Leonardo of Pisa, \emph{The Book of Squares}, translated and annotated by L. E. Sigler, Academic Press, 1987. Original work dated 1225.
 
+\bibitem{Fermat}
+P. de Fermat, \emph{Observations sur Diophante}, in C.-G. Bachet's edition of Diophantus's \emph{Arithmetica}, published posthumously by S. de Fermat, Toulouse, 1670 (descent proof dated ca.\ 1640; see \cite{Conrad}).
+
+\bibitem{Gauss}
+C. F. Gauss, \emph{Theoria Residuorum Biquadraticorum, Commentatio Prima et Secunda}, Commentationes Societatis Regiae Scientiarum Gottingensis Recentiores \textbf{6} (1828) and \textbf{7} (1832).
+
+\bibitem{Heegner}
+K. Heegner, \emph{Diophantische Analysis und Modulfunktionen}, Math. Z. \textbf{56} (1952), 227--253.
+
 \bibitem{BSD}
 B. J. Birch and H. P. F. Swinnerton-Dyer, \emph{Notes on elliptic curves. II}, J. Reine Angew. Math. \textbf{218} (1965), 79--108. \href{https://doi.org/10.1515/crll.1965.218.79}{doi 10.1515/crll.1965.218.79}.
+
+\bibitem{Birch}
+B. J. Birch, \emph{Heegner points of elliptic curves}, Symposia Mathematica \textbf{15} (1975), 441--445.
 
 \bibitem{Stephens}
 N. M. Stephens, \emph{Congruence properties of congruent numbers}, Bull. London Math. Soc. \textbf{7} (1975), 182--184. \href{https://doi.org/10.1112/blms/7.2.182}{doi 10.1112/blms/7.2.182}.
 
-\bibitem{Tian}
-Y. Tian, \emph{Congruent numbers and Heegner points}, Cambridge J. Math. \textbf{2} (2014), no. 1, 117--161. \href{https://intlpress.com/site/pub/files/_fulltext/journals/cjm/2014/0002/0001/CJM-2014-0002-0001-a004.pdf}{Theorem 1.1 and Remark 1.2}.
-
 \bibitem{Tunnell}
 J. B. Tunnell, \emph{A classical Diophantine problem and modular forms of weight $3/2$}, Invent. Math. \textbf{72} (1983), 323--334. \href{https://doi.org/10.1007/BF01389327}{doi 10.1007/BF01389327}.
 
+\bibitem{GrossZagier}
+B. H. Gross and D. B. Zagier, \emph{Heegner points and derivatives of $L$-series}, Invent. Math. \textbf{84} (1986), 225--320.
+
+\bibitem{Kolyvagin}
+V. A. Kolyvagin, \emph{Euler systems}, in \emph{The Grothendieck Festschrift, Vol. II}, Progr. Math. \textbf{87}, Birkh\"auser, 1990, 435--483.
+
+\bibitem{Monsky}
+P. Monsky, \emph{Mock Heegner points and congruent numbers}, Math. Z. \textbf{204} (1990), 45--67.
+
+\bibitem{Rubin}
+K. Rubin, \emph{The ``main conjectures'' of Iwasawa theory for imaginary quadratic fields}, Invent. Math. \textbf{103} (1991), 25--68.
+
+\bibitem{Cohen}
+H. Cohen, \emph{Elliptic Curves}, Arizona Winter School lecture notes, 2006 (p. 78 for $E_{157}$ rank $1$). \href{https://swc-math.github.io/notes/files/06CohenLectures.pdf}{Lecture notes}.
+
+\bibitem{Tian}
+Y. Tian, \emph{Congruent numbers and Heegner points}, Cambridge J. Math. \textbf{2} (2014), no. 1, 117--161. \href{https://intlpress.com/site/pub/files/_fulltext/journals/cjm/2014/0002/0001/CJM-2014-0002-0001-a004.pdf}{Theorem 1.1 and Remark 1.2}.
+
+\bibitem{TYZ}
+Y. Tian, X. Yuan, and S.-W. Zhang, \emph{Genus periods, genus points and congruent number problem}, Asian J. Math. \textbf{21} (2017), no. 4, 721--774.
+
+\bibitem{Watkins}
+M. Watkins, S. Donnelly, N. D. Elkies, T. Fisher, A. Granville, and N. F. Rogers, \emph{Ranks of quadratic twists of elliptic curves}, Publ. Math. Besan\c{c}on (2014), no. 2, 63--98 (table listing $E_{1254}$ at rank $3$).
+
 \bibitem{Interface}
-OpenAI, \emph{BSD challenge interface}, \id{openai/math}, revision \id{25d68c07}, \href{https://github.com/openai/math/blob/25d68c07/lean/ComparatorChallenges/BSD.lean}{BSD.lean}. The author supplied the revision and the path \id{lean/ComparatorChallenges/}.
+OpenAI, \emph{BSD challenge interface}, \id{openai/math}, commit \id{25d68c07}, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/BSD.lean}{BSD.lean} (Apache-2.0; derived from The Formal Conjectures Authors).
 \end{thebibliography}
 
 \end{document}
