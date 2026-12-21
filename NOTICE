@@ -1,0 +1,15 @@
+congruent-numbers-lean
+Copyright 2026 Jacob Sussman
+
+This project includes the definitions `HasseWeil.HasMeromorphicContinuation`
+and `WeierstrassCurve.Affine.NumberField.WeakBSD` in
+`CongruentNumbers/Basic.lean` (and in `Challenge.lean` for the Palomar
+candidate), adapted from:
+
+  https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/BSD.lean
+
+Original copyright and license notice on that source file:
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (the "License").
+  (Modified in openai/math commit 25d68c071b4859f800ddbe07a3d51f37830104d2;
+   adapted here with local documentation edits and without the `Rat.weakBSD` sorry.)
