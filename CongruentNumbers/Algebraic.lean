@@ -119,7 +119,7 @@ theorem point_y_ne_zero_of_finrank_pos {n : ℕ} (hn : n ≠ 0)
           · simp [sub_eq_zero.mp h1']
         · simp [add_eq_zero_iff_eq_neg.mp h2]
       refine Or.inr ⟨⟨x, hxmem⟩, Set.mem_univ _, ?_⟩
-      exact dite_eq_left_of_eq_true (eq_true hns)
+      exact dif_pos hns
   exact hinf.not_finite (Set.finite_univ_iff.mp (hSfin.subset hcov))
 
 /-- Positive Mordell–Weil rank on `E_n` implies `n` is a congruent number. -/

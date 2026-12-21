@@ -151,7 +151,7 @@ lemma not_val_c4_eq_neg_two (v : HeightOneSpectrum (𝓞 ℚ))
       lt_of_le_of_lt h24b4 (WithZero.exp_lt_exp.mpr (by norm_num))
     rw [hval_c4, sub_eq_add_neg, Valuation.map_add_eq_of_lt_left val (by rw [Valuation.map_neg, hb2_sq]; exact h24_lt), hb2_sq]
     intro heq
-    have h0 : (0 : ℤ) = -2 := WithZero.exp_injective (by simpa using heq)
+    have h0 : (0 : ℤ) = -2 := WithZero.exp_injective (by simp at heq)
     omega
   · have ha1_lt : val (φ I.a₁) < 1 := lt_of_le_of_ne (hle1 I.a₁) ha1
     have ha1_le : val (φ I.a₁) ≤ WithZero.exp (-1 : ℤ) := by
@@ -432,7 +432,77 @@ theorem localPolynomial_congruentCurve {n : ℕ} (hn : Squarefree n) (hn0 : 0 < 
         rw [hx, h1] at hlt; exact lt_irrefl _ hlt
       obtain ⟨u, rfl⟩ := hxU; exact ⟨u, hx⟩
     obtain ⟨uR, huR⟩ := hCu_unit
-    obtain ⟨CR, hCR⟩ := WeierstrassCurve.variableChange_integral_of_u_integral hW'eq.symm huR
+    have hval2 : val (2 : v.adicCompletion ℚ) = 1 := by
+      have h2ne : ¬ (p ∣ 2) := fun hd => hp2 (le_antisymm (Nat.le_of_dvd (by norm_num) hd) hp.two_le)
+      simpa using valuation_natCast_eq_one_of_not_dvd v h2ne
+    have hval_u : val (C.u : v.adicCompletion ℚ) = 1 := by rw [he, he0]; simp
+    have hval_uinv1 : val ((C.u : v.adicCompletion ℚ)⁻¹) = 1 := by
+      rw [← Units.val_inv_eq_inv_val, hval_uinv, he0]; simp
+    have hval_alg : ∀ x : v.adicCompletionIntegers ℚ,
+        val (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) x) ≤ 1 := fun x => by
+      rw [HeightOneSpectrum.valuation_of_algebraMap]; exact HeightOneSpectrum.intValuation_le_one _ _
+    have hW'base := WeierstrassCurve.baseChange_integralModel_eq (v.adicCompletionIntegers ℚ) W'
+    have hW'a1_le : val W'.a₁ ≤ 1 := by
+      rw [← hW'base]; exact hval_alg _
+    have hW'a3_le : val W'.a₃ ≤ 1 := by
+      rw [← hW'base]; exact hval_alg _
+    have hW'a6_le : val W'.a₆ ≤ 1 := by
+      rw [← hW'base]; exact hval_alg _
+    have hWa1 : W.a₁ = 0 := by simp [W, congruentCurve]
+    have hWa2 : W.a₂ = 0 := by simp [W, congruentCurve]
+    have hWa3 : W.a₃ = 0 := by simp [W, congruentCurve]
+    have hWa6 : W.a₆ = 0 := by simp [W, congruentCurve]
+    have hWa4_le : val W.a₄ ≤ 1 := by
+      rw [← hWR]; exact hval_alg WR.a₄
+    have hval_s : val C.s ≤ 1 := by
+      have ha1 : W'.a₁ = (C.u : v.adicCompletion ℚ)⁻¹ * (2 * C.s) := by
+        rw [hW'eq]; simp [WeierstrassCurve.variableChange_def, hWa1, Units.val_inv_eq_inv_val]
+      have h1 := hW'a1_le
+      rw [ha1, map_mul, map_mul, hval_uinv1, hval2, one_mul, one_mul] at h1; exact h1
+    have hval_t : val C.t ≤ 1 := by
+      have ha3 : W'.a₃ = (C.u : v.adicCompletion ℚ)⁻¹ ^ 3 * (2 * C.t) := by
+        rw [hW'eq]; simp [WeierstrassCurve.variableChange_def, hWa1, hWa3, Units.val_inv_eq_inv_val]
+      have h1 := hW'a3_le
+      rw [ha3, map_mul, map_pow, hval_uinv1, one_pow, one_mul, map_mul, hval2, one_mul] at h1
+      exact h1
+    have hval_r : val C.r ≤ 1 := by
+      by_contra hgt; push Not at hgt
+      have h01 : (0 : ℤᵐ⁰) < 1 := WithZero.zero_lt_coe 1
+      have hrpos : (0 : ℤᵐ⁰) < val C.r := h01.trans hgt
+      have hr12 : val C.r < val C.r ^ 2 := by
+        calc val C.r = val C.r * 1 := (mul_one _).symm
+          _ < val C.r * val C.r := mul_lt_mul_of_pos_left hgt hrpos
+          _ = val C.r ^ 2 := (sq _).symm
+      have hr23 : val C.r ^ 2 < val C.r ^ 3 := by
+        calc val C.r ^ 2 = val C.r ^ 2 * 1 := (mul_one _).symm
+          _ < val C.r ^ 2 * val C.r := mul_lt_mul_of_pos_left hgt (pow_pos hrpos 2)
+          _ = val C.r ^ 3 := (pow_succ _ 2).symm
+      have h1lt : (1 : ℤᵐ⁰) < val C.r ^ 3 := hgt.trans (hr12.trans hr23)
+      have ht2 : val (C.t ^ 2) < val (C.r ^ 3) := by
+        rw [map_pow, map_pow]
+        have ht2_le : val C.t ^ 2 ≤ 1 := by
+          calc val C.t ^ 2 ≤ 1 ^ 2 := pow_le_pow_left' hval_t 2
+            _ = 1 := one_pow 2
+        exact ht2_le.trans_lt h1lt
+      have hra4 : val (C.r * W.a₄) < val (C.r ^ 3) := by
+        rw [map_mul, map_pow]
+        have hle1 : val C.r * val W.a₄ ≤ val C.r := mul_le_of_le_one_right zero_le hWa4_le
+        exact hle1.trans_lt (hr12.trans hr23)
+      have ha6 : W'.a₆ = (C.u : v.adicCompletion ℚ)⁻¹ ^ 6 * (C.r ^ 3 + (C.r * W.a₄ - C.t ^ 2)) := by
+        rw [hW'eq]; simp [WeierstrassCurve.variableChange_def, hWa1, hWa2, hWa3, hWa6, Units.val_inv_eq_inv_val]; ring
+      have hsub_lt : val (C.r * W.a₄ - C.t ^ 2) < val (C.r ^ 3) :=
+        (Valuation.map_sub _ _ _).trans_lt (max_lt hra4 ht2)
+      have hsum : val (C.r ^ 3 + (C.r * W.a₄ - C.t ^ 2)) = val (C.r ^ 3) :=
+        Valuation.map_add_eq_of_lt_left _ hsub_lt
+      have h1 := hW'a6_le
+      rw [ha6, map_mul, map_pow, hval_uinv1, one_pow, one_mul, hsum, map_pow] at h1
+      exact not_lt_of_ge h1 h1lt
+    obtain ⟨rR, hrR⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hval_r
+    obtain ⟨sR, hsR⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hval_s
+    obtain ⟨tR, htR⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hval_t
+    let CR : WeierstrassCurve.VariableChange (v.adicCompletionIntegers ℚ) := ⟨uR, rR, sR, tR⟩
+    have hCR : CR.baseChange (v.adicCompletion ℚ) = C := by
+      ext <;> simp [CR, WeierstrassCurve.VariableChange.baseChange, huR, hrR, hsR, htR]
     have hint_eq : W'.integralModel (v.adicCompletionIntegers ℚ) = CR • WR := by
       have hbc : (W'.integralModel (v.adicCompletionIntegers ℚ)).baseChange (v.adicCompletion ℚ) =
           (CR • WR).baseChange (v.adicCompletion ℚ) := by

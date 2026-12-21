@@ -132,7 +132,7 @@ lemma LFunction_prime_pow (n : ℕ) {p : ℕ} (hp : p.Prime) (e : ℕ) :
       rw [ha, hb, hfv_one a, ih hv₀_nt b]
   rw [← hs_eq]
   have hs_split : ∏ v ∈ s, f v = f v₀ * ∏ v ∈ s₀.erase v₀, f v := by
-    have : s = insert v₀ (s₀.erase v₀) := by ext x; simp [s]
+    have : s = insert v₀ (s₀.erase v₀) := by ext x; simp [s]; tauto
     rw [this, Finset.prod_insert (Finset.notMem_erase v₀ s₀)]
   rw [hs_split, ArithmeticFunction.mul_apply]
   have hsum : ∑ d ∈ Nat.divisorsAntidiagonal (p ^ e), f v₀ d.1 * (∏ v ∈ s₀.erase v₀, f v) d.2 =

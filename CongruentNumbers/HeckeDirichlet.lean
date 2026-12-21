@@ -173,7 +173,7 @@ lemma isPrimary_of_mul_left {z w : GaussianInt} (hz : IsPrimary z) (hzw : IsPrim
   rwa [h1, one_mul] at huw
 
 /-- Finite set of all Gaussian integers of norm `k`. -/
-def gNormSet (k : ℕ) : Finset GaussianInt :=
+noncomputable def gNormSet (k : ℕ) : Finset GaussianInt :=
   ((Finset.Icc (-(k : ℤ)) (k : ℤ) ×ˢ Finset.Icc (-(k : ℤ)) (k : ℤ)).map
     ⟨fun p => (⟨p.1, p.2⟩ : GaussianInt), fun ⟨_, _⟩ ⟨_, _⟩ h => by cases h; rfl⟩).filter
       (fun z => gNorm z = k)
@@ -189,7 +189,7 @@ lemma mem_gNormSet {k : ℕ} {z : GaussianInt} : z ∈ gNormSet k ↔ gNorm z = 
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> nlinarith
 
 /-- Finite set of all primary Gaussian integers of norm `k`. -/
-def primarySet (k : ℕ) : Finset GaussianInt := (gNormSet k).filter IsPrimary
+noncomputable def primarySet (k : ℕ) : Finset GaussianInt := (gNormSet k).filter IsPrimary
 
 lemma mem_primarySet {k : ℕ} {z : GaussianInt} :
     z ∈ primarySet k ↔ gNorm z = k ∧ IsPrimary z := by
